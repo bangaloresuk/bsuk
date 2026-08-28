@@ -78,7 +78,7 @@ function SatsangInviteForm({ satsang, setSatsang, buildSatsangMsg, shareWhatsApp
       </div>
       <div style={{ display:'flex', flexDirection:'column', gap:13 }}>
         {[
-          { label:'📅 Date',               key:'date',     type:'date',   placeholder:'' },
+          { label:'🗓️ Date',               key:'date',     type:'date',   placeholder:'' },
           { label:'⏰ Time',               key:'time',     type:'text',   placeholder:'e.g. 4:30 PM' },
           { label:'📍 Venue / Address',    key:'venue',    type:'text',   placeholder:'e.g. 47, Bannerghatta SUK' },
           { label:'📌 Google Maps Link (optional)', key:'mapsLink', type:'text', placeholder:'Paste Google Maps link' },

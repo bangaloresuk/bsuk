@@ -116,7 +116,7 @@ export default function CancelTab({
                 </div>
                 <div style={{ fontFamily:"'Cinzel',serif", fontWeight:800, color, fontSize:13 }}>{b.name}</div>
                 <div style={{ fontSize:12, color, fontWeight:700, marginTop:2 }}>
-                  📅 {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
+                  🗓️ {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
                 </div>
                 {b.venue && <div style={{ fontSize:11, color:'#6b7280', marginTop:2 }}>📍 {b.venue}</div>}
                 <button disabled={cancelling === b.id} onClick={() => handleCancelSpecial(b.id, b._type)}
@@ -175,7 +175,7 @@ export default function CancelTab({
                       borderRadius:10, textTransform:'uppercase', letterSpacing:'0.5px' }}>{badge} (Past)</span>
                     <div style={{ fontFamily:"'Cinzel',serif", fontWeight:800, color, fontSize:13, marginTop:6 }}>{b.name}</div>
                     <div style={{ fontSize:12, color, fontWeight:700, marginTop:2 }}>
-                      📅 {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
+                      🗓️ {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
                     </div>
                     {b.venue && <div style={{ fontSize:11, color:'#6b7280', marginTop:2 }}>📍 {b.venue}</div>}
                     <div style={{ marginTop:8, fontSize:11, color:'#94a3b8', fontStyle:'italic' }}>✅ This event has already passed</div>

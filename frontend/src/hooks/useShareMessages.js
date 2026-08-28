@@ -21,6 +21,17 @@ export function useShareMessages() {
       ? sukLabel(state.ACTIVE_SUK) + (state.ACTIVE_SUK.location ? ', ' + state.ACTIVE_SUK.location : '')
       : 'Satsang Upayojana Kendra'
 
+  // Appends " onwards" to a time value — but only if it isn't already
+  // there. Without this guard, a time value that already says "onwards"
+  // (either typed that way into a free-text field, or from cleanTime()
+  // passing something unexpected through) ends up duplicated as
+  // "5:18 PM onwards onwards" in the shared message.
+  const withOnwards = (rawTime) => {
+    const t = String(rawTime || '').trim()
+    if (!t) return ''
+    return /onwards\s*$/i.test(t) ? t : `${t} onwards`
+  }
+
 
 
   // ── Prayer booking share message ──────────────────────────
@@ -88,8 +99,8 @@ export function useShareMessages() {
       c.occasion ? `\n🪔 *Occasion:* ${c.occasion}` : '',
       '',
       '━━━━━━━━━━━━━━━━━━━━',
-      '📅 *Date & Time*',
-      `      ${day}, ${date}  |  ${cleanTime(c.time) || c.time} onwards`,
+      '🗓️ *Date & Time*',
+      `      ${day}, ${date}  |  ${withOnwards(cleanTime(c.time) || c.time)}`,
       '',
       '📍 *Venue*',
       `      ${c.venue}`,
@@ -124,8 +135,8 @@ export function useShareMessages() {
       c.occasion ? `\n🪔 *Occasion:* ${c.occasion}` : '',
       '',
       '━━━━━━━━━━━━━━━━━━━━',
-      '📅 *Date & Time*',
-      `      ${day}, ${date}  |  ${cleanTime(c.time) || c.time} onwards`,
+      '🗓️ *Date & Time*',
+      `      ${day}, ${date}  |  ${withOnwards(cleanTime(c.time) || c.time)}`,
       '',
       '📍 *Venue*',
       `      ${c.venue}`,
@@ -160,8 +171,8 @@ export function useShareMessages() {
       c.occasion ? `\n🪔 *Occasion:* ${c.occasion}` : '',
       '',
       '━━━━━━━━━━━━━━━━━━━━',
-      '📅 *Date & Time*',
-      `      ${day}, ${date}  |  ${cleanTime(c.time) || c.time} onwards`,
+      '🗓️ *Date & Time*',
+      `      ${day}, ${date}  |  ${withOnwards(cleanTime(c.time) || c.time)}`,
       '',
       '📍 *Venue*',
       `      ${c.venue}`,
@@ -196,8 +207,8 @@ export function useShareMessages() {
       c.occasion ? `\n🪔 *Occasion:* ${c.occasion}` : '',
       '',
       '━━━━━━━━━━━━━━━━━━━━',
-      '📅 *Date & Time*',
-      `      ${day}, ${date}  |  ${cleanTime(c.time) || c.time} onwards`,
+      '🗓️ *Date & Time*',
+      `      ${day}, ${date}  |  ${withOnwards(cleanTime(c.time) || c.time)}`,
       '',
       '📍 *Venue*',
       `      ${c.venue}`,
@@ -240,9 +251,9 @@ export function useShareMessages() {
       'By the divine grace of',
       '*Param Premamay Sree Sree Thakur Anukulchandra*,',
       'we are humbly arranging a *Holy Satsang* at our residence.',
-      '', '━━━━━━━━━━━━━━━━━━━━', '📅 *Date & Time*',
+      '', '━━━━━━━━━━━━━━━━━━━━', '🗓️ *Date & Time*',
     ]
-    if (date) lines.push(`      ${date}${time ? '  |  ' + time + ' onwards' : ''}`)
+    if (date) lines.push(`      ${date}${time ? '  |  ' + withOnwards(time) : ''}`)
     lines.push('', '📍 *Venue*')
     if (venue)    lines.push(`      ${venue}`)
     if (mapsLink) lines.push(`      📌 ${mapsLink}`)
@@ -269,7 +280,7 @@ export function useShareMessages() {
       jajan.link.trim() ? `🔗 ${jajan.link.trim()}` : '',
       name.trim()  ? `— ${name.trim()}`  : '',
       place.trim() ? `📍 ${place.trim()}` : '',
-      date ? `📅 ${getDayName(date)}, ${formatDate(date)}` : '',
+      date ? `🗓️ ${getDayName(date)}, ${formatDate(date)}` : '',
       '', '─────────────────',
       `🙏 ${sukLabelFull()}`,
     ].filter((l, i, arr) => !(l === '' && arr[i-1] === '')).join('\n')

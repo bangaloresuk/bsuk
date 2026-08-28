@@ -260,7 +260,7 @@ function PrayerForm({ form, setForm, error, shake, submitting, isSlotTaken, getS
       </div>
 
       <div>
-        <label className="divine-label">📅 Date (optional — or pick below)</label>
+        <label className="divine-label">🗓️ Date (optional — or pick below)</label>
         <input type="date" className="divine-input" value={form.date} min={getTodayStr()}
           style={{ fontSize:13, width:'100%', cursor:'pointer' }}
           onChange={e => { setForm({...form, date:e.target.value, time:''}) }}/>
@@ -424,7 +424,7 @@ function SatsangForm({ satsangForm, setSatsangForm, satsangError, setSatsangErro
       ))}
 
       <div>
-        <label className="divine-label" style={{ color:'rgba(120,53,15,0.7)' }}>📅 Date</label>
+        <label className="divine-label" style={{ color:'rgba(120,53,15,0.7)' }}>🗓️ Date</label>
         <input type="date" className="divine-input" value={satsangForm.date} min={getTodayStr()}
           style={{ fontSize:13, width:'100%', cursor:'pointer', borderColor:'rgba(217,119,6,0.3)' }}
           onChange={e => { setSatsangError(''); setSatsangForm({...satsangForm, date:e.target.value}) }}/>
@@ -566,7 +566,7 @@ function SpecialEventForm({ bookMode, info: t, satsangForm, setSatsangForm, sats
       ))}
 
       <div>
-        <label className="divine-label" style={{ color:`${t.color}bb` }}>📅 Date</label>
+        <label className="divine-label" style={{ color:`${t.color}bb` }}>🗓️ Date</label>
         <input type="date" className="divine-input" value={satsangForm.date} min={getTodayStr()}
           style={{ fontSize:13, width:'100%', cursor:'pointer', borderColor:t.border }}
           onChange={e => { setSatsangError(''); setSatsangForm({...satsangForm, date:e.target.value}) }}/>

@@ -132,7 +132,7 @@ export function SatsangConfirmModal({ satsangConfirm, onClose, buildSatsangShare
           margin:'14px 0', textAlign:'left', border:`1px solid ${st.cardBorder}` }}>
           {[
             ['👤 Host',      c.name],
-            ['📅 Date',      `${c.day ? c.day + ', ' : ''}${formatDate(c.date)}`],
+            ['🗓️ Date',      `${c.day ? c.day + ', ' : ''}${formatDate(c.date)}`],
             ['⏰ Time',      c.time ? c.time + ' onwards' : null],
             ['📍 Venue',     c.venue || null],
             ['🪔 Occasion',  c.occasion || null],

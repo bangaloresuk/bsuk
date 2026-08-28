@@ -246,7 +246,7 @@ export default function AllBookingsTab({
               border:'1px solid rgba(59,130,246,0.2)', cursor:'pointer',
               fontSize:12, color:'rgba(29,78,216,0.65)', fontWeight:700,
               display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-            <span>📅 Filter by date range {isRangeActive ? `(${dateFrom||'any'} → ${dateTo||'any'})` : ''}</span>
+            <span>🗓️ Filter by date range {isRangeActive ? `(${dateFrom||'any'} → ${dateTo||'any'})` : ''}</span>
             <span>{showRange ? '▲' : '▼'}</span>
           </button>
           {showRange && (
@@ -461,7 +461,7 @@ function SatsangCard({ b, currentUser, cancelling, todayStr, handleCancelSpecial
             padding:'2px 8px', borderRadius:20, textTransform:'uppercase', letterSpacing:'0.6px' }}>{tc.label}</span>
         </div>
         <div style={{ fontSize:13, color:tc.time, fontWeight:700, marginBottom:3 }}>
-          📅 {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
+          🗓️ {formatDateWithDay(b.date)} · ⏰ {cleanTime(b.time)}
         </div>
         {b.venue && (
           <div style={{ fontSize:12, color:'#6b7280' }}>

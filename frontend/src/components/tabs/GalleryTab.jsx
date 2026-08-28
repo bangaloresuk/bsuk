@@ -227,7 +227,7 @@ export default function GalleryTab({
                   )}
                   {activeLightboxPhoto.date && (
                     <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12 }}>
-                      📅 {cleanPhotoDate(activeLightboxPhoto.date)}
+                      🗓️ {cleanPhotoDate(activeLightboxPhoto.date)}
                     </span>
                   )}
                 </div>
