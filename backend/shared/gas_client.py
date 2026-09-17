@@ -29,6 +29,10 @@ SUK_CONFIG = {
         "url": os.getenv("GARVEBHAVI_PALYA_GAS_URL", ""),
         "key": os.getenv("GARVEBHAVI_PALYA_API_KEY", ""),
     },
+    "hommadevanahalli": {
+        "url": os.getenv("HOMMADEVANAHALLI_GAS_URL", ""),
+        "key": os.getenv("HOMMADEVANAHALLI_API_KEY", ""),
+    },
 }
 
 # Simple in-memory read cache: { (suk_key, sheetName): (timestamp, response) }

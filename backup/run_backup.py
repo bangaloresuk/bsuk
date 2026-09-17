@@ -37,6 +37,7 @@ SPREADSHEET_ID_ENV = {
     "garvebhavi-palya": "GARVEBHAVI_PALYA_SPREADSHEET_ID",
     "marathahalli": "MARATHAHALLI_SPREADSHEET_ID",
     "peenya-2nd-stage": "PEENYA_SPREADSHEET_ID",
+    "hommadevanahalli": "HOMMADEVANAHALLI_SPREADSHEET_ID",
 }
 
 EVENT_TYPES = ["satsang", "bhadra", "matri", "savan"]

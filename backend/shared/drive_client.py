@@ -28,6 +28,7 @@ PHOTO_FOLDER_ENV = {
     "garvebhavi-palya": "GARVEBHAVI_PALYA_PHOTO_FOLDER_ID",
     "marathahalli": "MARATHAHALLI_PHOTO_FOLDER_ID",
     "peenya-2nd-stage": "PEENYA_PHOTO_FOLDER_ID",
+    "hommadevanahalli": "HOMMADEVANAHALLI_PHOTO_FOLDER_ID",
 }
 
 MIME_TYPES = {

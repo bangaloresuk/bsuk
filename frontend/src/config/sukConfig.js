@@ -206,6 +206,13 @@ export const SUK_CONFIG = {
     },
     blockDatesEnabled: { prayer: false, satsang: true, bhadra: true, matri: true, savan: true },
   },
+  'hommadevanahalli': {
+    key: 'hommadevanahalli', name: 'Hommadevanahalli Satsang Upayojana Kendra',
+    shortName: 'Hommadevanahalli SUK', emoji: '🪷', location: 'Hommadevanahalli',
+    scriptUrl: WORKER_URL, apiKey: 'hommadevanahalli', configured: true,
+    features: {},
+    blockDatesEnabled: { prayer: false, satsang: true, bhadra: true, matri: true, savan: true },
+  },
   'itpl-main-road':            { key: 'itpl-main-road',            shortName: 'ITPL Main Road SUK',               configured: false, features: {} },
   'sidhappa-layout':           { key: 'sidhappa-layout',           shortName: 'Sidhappa Layout SUK',              configured: false, features: {} },
   'bomanahalli':               { key: 'bomanahalli',               shortName: 'Bomanahalli SUK',                  configured: false, features: {} },
