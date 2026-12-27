@@ -1,46 +1,25 @@
-# BSUK — Bangalore Satsang Upayojana Kendra
-
-## Repo structure
-
-
+# Satsang Vihar Bengaluru — prayer booking
 
 ```
-bsuk-repo/
-├── frontend/          React + Vite app → deployed to GitHub Pages
-├── business-logic/    Python microservices (booking, satsang, gallery, auth, messages, prayer-times)
-├── backend/           FastAPI gateway + shared GAS client
-├── requirements.txt   Python dependencies
-└── render.yaml        Render deployment config
+index.html, src/       the website (React + Vite)
+functions/api/         the server: booking, gallery, location, auth
+functions/_shared.js   shared server helpers
+public/                logo and icons
 ```
 
-## Secrets — where they live
+Database tables are created automatically on first use.
 
-| Secret | Location |
-|--------|----------|
-| GAS_SCRIPT_URL | Render dashboard env vars only |
-| API_KEYS | Render dashboard env vars only |
-| VITE_API_URL | GitHub repo Settings → Secrets → Actions |
+## Cloudflare Pages settings
+| Setting | Value |
+|---|---|
+| Production branch | satsang-vihar |
+| Framework preset | Vite (or None) |
+| Build command | npm run build |
+| Output directory | dist |
 
-Nothing sensitive is in this repo. Safe to be public.
+Bindings (D1 database): `DB` and `PHOTOS_DB`.
 
-## Local development
+Secrets: `ADMIN_PASSCODE` (8+ characters). Optional: `MAPS_API_KEY`, `BREVO_API_KEY`, `SENDER_EMAIL`, `ADMIN_EMAILS`.
 
-### Backend
-```bash
-pip install -r requirements.txt
-# Create .env at repo root (gitignored):
-# GAS_SCRIPT_URL=https://script.google.com/macros/s/.../exec
-# API_KEYS=bannerghatta,peenya-2nd-stage,banashankari
-# ALLOWED_ORIGINS=http://localhost:5173
-uvicorn backend.gateway.main:app --reload --port 8000
-```
-
-### Frontend
-```bash
-cd frontend
-# Create .env.local (gitignored):
-# VITE_API_URL=http://localhost:8000
-npm install
-npm run dev
-```
-
+## Run on your computer
+`npm install`, put `ADMIN_PASSCODE=...` in a `.dev.vars` file (never commit it), then `npm run local`.
